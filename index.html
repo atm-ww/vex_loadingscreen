@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vex Loading Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Video -->
+    <div class="video-background">
+        <video id="bg-video" muted loop playsinline>
+            <source id="bg-video-source" src="" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        
+        <!-- Cinematic Bars (Eyelids) -->
+        <div class="cinematic-bar bar-top"></div>
+        <div class="cinematic-bar bar-bottom"></div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source id="bg-music-source" src="" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Phase 1: Intro Wrapper (Contains Flip Text + Description) -->
+        <div id="intro-wrapper">
+            <header class="header-content">
+                <span class="static-text" id="static-welcome">Welcome to</span>
+                <div class="flip-text-container" id="flip-text" aria-live="polite">
+                    <!-- Dynamic text injected by JS -->
+                </div>
+            </header>
+            
+            <main class="description">
+                <p id="server-description">Loading description...</p>
+            </main>
+        </div>
+
+        <!-- Phase 2: Brand Sequence (Hidden Initially) -->
+        <div id="brand-sequence" class="logo-container" style="display: none;">
+            <div class="logo-wrapper">
+                <img id="server-logo-img" src="" alt="Server Logo" class="server-logo">
+            </div>
+            <div class="title-wrapper">
+                <h1 class="server-title"></h1>
+            </div>
+        </div>
+        
+        <!-- Volume Control -->
+        <div class="volume-control" id="vol-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--zinc-400)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <input type="range" id="volume-slider" min="0" max="100" value="40" aria-label="Volume Control">
+            <p class="value-indicator" id="value-indicator">40</p>
+        </div>
+    </div>
+
+    <!-- Load Config First -->
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

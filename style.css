@@ -1,0 +1,324 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #ffffff;
+    --zinc-800: #27272a;
+    --zinc-900: #18181b;
+    --zinc-400: #a1a1aa;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Video Background */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+
+#bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 3s ease-in-out;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Darken video for text readability */
+    opacity: 0;
+    transition: opacity 3s ease-in-out;
+}
+
+/* Cinematic Bars */
+.cinematic-bar {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 50vh; /* Start fully closed */
+    background-color: black;
+    z-index: 5;
+    transition: height 2.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.bar-top {
+    top: 0;
+}
+
+.bar-bottom {
+    bottom: 0;
+}
+
+.cinematic-bar.open {
+    height: 0vh; /* Fully open */
+}
+
+/* Brand Corner Animation */
+.logo-container.corner {
+    top: 1.5rem; /* Tighter to top */
+    left: 1.5rem; /* Tighter to left */
+    transform: translate(0, 0) scale(0.3); /* Smaller scale */
+    transform-origin: top left;
+    width: auto;
+    transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ensure text doesn't wrap awkwardly when moved */
+.logo-container.corner .title-wrapper {
+    white-space: nowrap;
+}
+
+/* Intro Sequence Wrapper */
+#intro-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    /* Eraser Effect: Transition clip-path */
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, opacity 0.3s ease-in 1s;
+}
+
+#intro-wrapper.erased {
+    /* Clip from Right to Left (Wipe out) */
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+}
+
+/* Header & Text Flip */
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.static-text {
+    opacity: 0.9;
+    font-size: 4rem;
+    font-weight: 800;
+    margin-right: 1rem; /* Added spacing */
+}
+
+.flip-text-container {
+    position: relative;
+    display: inline-flex;
+    perspective: 1000px;
+    height: 1.2em;
+    overflow: hidden;
+    background-color: var(--zinc-900);
+    padding: 0 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--zinc-800);
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    font-size: 4rem;
+    font-weight: 800;
+}
+
+/* Missing Text Flip Animation Styles */
+.word-wrapper {
+    display: inline-flex;
+    position: relative;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    line-height: 1;
+}
+
+.letter {
+    display: inline-block;
+    transform-origin: 50% 50% -0.5em;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+    opacity: 0;
+    
+    /* Dynamic variables set by JS */
+    animation-duration: var(--duration, 0.5s);
+    animation-delay: var(--delay, 0s);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    animation-fill-mode: both;
+}
+
+.animate-in {
+    animation-name: flipIn;
+}
+
+.animate-out {
+    animation-name: flipOut;
+}
+
+@keyframes flipIn {
+    0% { transform: rotateX(90deg); opacity: 0; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+@keyframes flipOut {
+    0% { transform: rotateX(0deg); opacity: 1; }
+    100% { transform: rotateX(-90deg); opacity: 0; }
+}
+
+/* Brand Sequence */
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    overflow: hidden; /* Ensure animations don't scroll the page */
+}
+
+/* Wrapper to control position */
+.logo-wrapper {
+    position: relative;
+    z-index: 20;
+}
+
+.title-wrapper {
+    overflow: hidden; /* Masking for text reveal */
+    position: relative;
+    z-index: 10;
+}
+
+/* Logo Animation: Sweep from Right to Center */
+.server-logo {
+    height: 8rem;
+    width: auto;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateX(100vw); /* Start far right */
+}
+
+.server-logo.animate {
+    animation: sweepInLogo 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sweepInLogo {
+    0% {
+        opacity: 0;
+        transform: translateX(50vw);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Text Animation: Encrypted Text Effect */
+.server-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--text-color);
+    opacity: 0; /* Hidden initially */
+    white-space: nowrap;
+    font-family: 'Inter', monospace; /* Monospace helps with the scrambling effect alignment */
+}
+
+/* Description */
+.description {
+    font-size: 1.2rem;
+    color: var(--zinc-400);
+    max-width: 800px;
+    margin: 0 auto 4rem auto;
+    line-height: 1.6;
+}
+
+/* Volume Control */
+.volume-control {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    background: rgba(24, 24, 27, 0.6);
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--zinc-800);
+    backdrop-filter: blur(4px);
+}
+
+.volume-control.visible {
+    opacity: 1;
+}
+
+#volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    height: 4px;
+    background: var(--zinc-800);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+#volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.value-indicator {
+    color: var(--zinc-400);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+    min-width: 24px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content {
+        font-size: 2.5rem;
+        flex-direction: column;
+    }
+    
+    .description {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+}
